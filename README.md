@@ -1,29 +1,25 @@
-# Face-Recognition-base-Attendance-System
-This project is an automated Face Recognition Based Attendance System that detects and recognizes student faces in real-time and marks their attendance automatically. It reduces manual effort, increases accuracy, and prevents fake attendance.
+## Run on Windows
 
-Key Features:
+- **Prerequisites:** Python 3.9–3.12 installed; a working webcam; optionally a `background.png` image in the project root.
 
-1 Real time face detection using a webcam
+- **Setup:**
+	1. Open PowerShell in the project folder: `c:\Users\Hp\Downloads\Attendance`.
+	2. Create and activate a virtual environment:
+		 - Create: `python -m venv .venv`
+		 - Activate: `.\.venv\Scripts\Activate.ps1`
+	3. Install dependencies: `pip install -r requirements.txt`
 
-2 Student face recognition using machine learning
+- **Run the app:**
+	- Start the Flask server: `python app.py`
+	- Open the app in your browser: `http://127.0.0.1:5000/`
 
-3 Automatic attendance marking
+- **Using the app:**
+	- "Add New User" to capture face images and train the model.
+	- "Take Attendance" opens the webcam and logs recognized faces to the daily CSV in the `Attendance/` folder.
 
-4 Stores attendance records in a local database
+- **Notes & Troubleshooting:**
+	- "manage.py runserver" is for Django; this project is Flask—use `python app.py` instead.
+	- If `background.png` is missing, the app falls back to a plain background.
+	- Allow camera permissions if prompted. If OpenCV fails to open the webcam, verify `opencv-python` is installed and that no other app is using the camera. If you still see "Could not read frames from the webcam", unplug/replug the camera or choose a different camera index in code (e.g., `cv2.VideoCapture(1)`).
 
-5 Simple and user friendly interface
-
-6 Works with multiple users (students)
-
-Technologies Used:
-
-1 Python
-
-2 OpenCV
-
-3 Face Recognition Library
-
-4 NumPy
-
-5 CSV / Database for attendance storage
-6 html/ CSS
+# face_recognition_flask
